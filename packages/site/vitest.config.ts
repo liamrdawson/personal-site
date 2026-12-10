@@ -1,10 +1,13 @@
-/// <reference types="vitest" />
-import devtoolsJson from "vite-plugin-devtools-json";
+import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-    plugins: [devtoolsJson()],
-    test: {
-        include: ["**/__tests__/**"],
-    },
+	resolve: { tsconfigPaths: true },
+	plugins: [viteReact()],
+	test: {
+		environment: "jsdom",
+		globals: true,
+		setupFiles: ["./src/test/setup.ts"],
+		include: ["src/**/*.test.{ts,tsx}"],
+	},
 });

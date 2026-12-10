@@ -1,23 +1,10 @@
-import netlifyPlugin from "@netlify/vite-plugin-react-router";
-import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
+import { devtools } from "@tanstack/devtools-vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import devtoolsJson from "vite-plugin-devtools-json";
-import tsconfigPaths from "vite-tsconfig-paths";
 
-export default defineConfig(({ isSsrBuild }) => ({
-    build: {
-        rollupOptions: isSsrBuild
-            ? {
-                  input: "./server/app.ts",
-              }
-            : undefined,
-    },
-    plugins: [
-        tailwindcss(),
-        reactRouter(),
-        tsconfigPaths(),
-        netlifyPlugin(),
-        devtoolsJson(),
-    ],
-}));
+export default defineConfig({
+	resolve: { tsconfigPaths: true },
+	plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
+});

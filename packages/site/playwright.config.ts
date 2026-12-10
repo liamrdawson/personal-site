@@ -1,23 +1,22 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
+const port = 4173;
 
 export default defineConfig({
-    webServer: {
-        command: "pnpm build && pnpm dev",
-        port: 3000,
-        timeout: 60000,
-        reuseExistingServer: !process.env.CI,
-    },
-    testDir: "tests",
+	testDir: "./e2e",
+	fullyParallel: true,
+	forbidOnly: !!process.env.CI,
+	retries: process.env.CI ? 2 : 0,
+	reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+	use: {
+		baseURL: `http://localhost:${port}`,
+		trace: "on-first-retry",
+	},
+	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+	webServer: {
+		command: `pnpm build && pnpm preview --port ${port} --strictPort`,
+		url: `http://localhost:${port}`,
+		reuseExistingServer: !process.env.CI,
+		timeout: 120_000,
+	},
 });

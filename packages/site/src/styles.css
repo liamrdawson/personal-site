@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@layer base {
+	h1 {
+		@apply text-3xl font-semibold tracking-tight;
+	}
+	h2 {
+		@apply mt-10 text-2xl font-semibold;
+	}
+	h3 {
+		@apply mt-8 text-xl font-semibold;
+	}
+	blockquote {
+		@apply border-l-4 border-neutral-300 pl-4 italic;
+	}
+	.prose-like ul {
+		@apply list-disc pl-6;
+	}
+	.prose-like ol {
+		@apply list-decimal pl-6;
+	}
+}

@@ -1,0 +1,75 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getPost, getPosts } from "#/lib/sanity/api";
+import { renderApp } from "#/test/renderApp";
+
+vi.mock("#/lib/sanity/api", () => ({
+	getPosts: vi.fn(),
+	getPost: vi.fn(),
+}));
+
+const posts = [
+	{ _id: "1", title: "First post", slug: "first-post", publishedAt: null },
+	{ _id: "2", title: "Second post", slug: "second-post", publishedAt: null },
+];
+
+describe("site", () => {
+	beforeEach(() => {
+		vi.mocked(getPosts).mockResolvedValue(posts);
+		vi.mocked(getPost).mockImplementation(async ({ data }) => {
+			const post = posts.find((p) => p.slug === data.slug);
+			return post
+				? {
+						_id: post._id,
+						title: post.title,
+						description: `About ${post.title}`,
+						publishedAt: "2026-01-02T00:00:00Z",
+						body: [
+							{
+								_type: "block",
+								_key: "a",
+								style: "normal",
+								markDefs: [],
+								children: [
+									{ _type: "span", _key: "b", text: "Hello from the body" },
+								],
+							},
+						],
+					}
+				: null;
+		});
+	});
+
+	it("shows a header and every post title on the home page", async () => {
+		await renderApp("/");
+
+		expect(await screen.findByRole("banner")).toHaveTextContent("Liam Dawson");
+		expect(screen.getByRole("link", { name: "First post" })).toHaveAttribute(
+			"href",
+			"/blog/first-post",
+		);
+		expect(screen.getByRole("link", { name: "Second post" })).toBeVisible();
+	});
+
+	it("opens a post when its title is clicked", async () => {
+		const { router } = await renderApp("/");
+
+		await userEvent.click(
+			await screen.findByRole("link", { name: "Second post" }),
+		);
+
+		expect(
+			await screen.findByRole("heading", { level: 1, name: "Second post" }),
+		).toBeVisible();
+		expect(screen.getByText("Hello from the body")).toBeVisible();
+		expect(router.state.location.pathname).toBe("/blog/second-post");
+		expect(getPost).toHaveBeenCalledWith({ data: { slug: "second-post" } });
+	});
+
+	it("shows not found for an unknown post", async () => {
+		await renderApp("/blog/nope");
+
+		expect(await screen.findByText(/doesn't exist/)).toBeVisible();
+	});
+});
