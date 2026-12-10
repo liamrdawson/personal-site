@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito-sans/opsz.css";
 @import "@fontsource-variable/newsreader";
 @import "@fontsource-variable/newsreader/wght-italic.css";
 
@@ -8,7 +9,7 @@
  * so its 1.6rem is 1rem here. Sizes step up at the `lg` breakpoint (1024px).
  */
 @theme {
-  --font-sans: "Avenir Next", sans-serif;
+  --font-sans: "Nunito Sans Variable", sans-serif;
   --font-content: "Newsreader Variable", serif;
 
   /* Only the site's own scale: no default text-sm, text-xl, etc. */
