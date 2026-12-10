@@ -2,12 +2,17 @@ import { Link } from "@tanstack/react-router";
 
 export function Header() {
   return (
-    <header className="border-b border-neutral-200">
-      <nav className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
-        <Link to="/" className="font-semibold tracking-tight">
-          Liam Dawson
+    <header className="mx-auto max-w-2xl px-6">
+      <div className="border-b border-current pt-12 pb-6 text-center">
+        <Link to="/" className="inline-block">
+          <span className="block text-display tracking-caps uppercase">
+            Liam Dawson
+          </span>
+          <span className="block font-content leading-subheading italic">
+            Software Engineer
+          </span>
         </Link>
-      </nav>
+      </div>
     </header>
   );
 }

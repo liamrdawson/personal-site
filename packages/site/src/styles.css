@@ -1,22 +1,139 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
+/*
+ * Type scale. Sizes are in rems (1rem = 16px) and scale fluidly from their
+ * phone size at a 384px viewport to their desktop size at 1280px.
+ * Newsreader loads with its optical size axis, which browsers apply
+ * automatically (font-optical-sizing: auto).
+ */
+@theme {
+  --font-sans: "Figtree Variable", sans-serif;
+  --font-content: "Newsreader Variable", serif;
+
+  /* Only the site's own scale: no default text-sm, text-xl, etc. */
+  --text-*: initial;
+
+  /* Headings: Figtree, with only light tightening so letters do not touch. */
+
+  --text-small: 0.9375rem; /* 15px */
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0;
+
+  --text-body: clamp(1.0625rem, 0.9821rem + 0.3348vw, 1.25rem); /* 17–20px */
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
+
+  --text-large: clamp(1.125rem, 0.9643rem + 0.6696vw, 1.5rem); /* 18–24px */
+  --text-large--line-height: 1.55;
+  --text-large--letter-spacing: -0.01em;
+
+  --text-h5: clamp(1.125rem, 1.0714rem + 0.2232vw, 1.25rem); /* 18–20px */
+  --text-h5--line-height: 1.1;
+  --text-h5--letter-spacing: -0.01em;
+  --text-h5--font-weight: 600;
+
+  --text-h4: clamp(1.25rem, 1.1964rem + 0.2232vw, 1.375rem); /* 20–22px */
+  --text-h4--line-height: 1.1;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 600;
+
+  --text-h3: clamp(1.375rem, 1.2679rem + 0.4464vw, 1.625rem); /* 22–26px */
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
+
+  --text-h2: clamp(1.625rem, 1.4643rem + 0.6696vw, 2rem); /* 26–32px */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+
+  --text-h1: clamp(2rem, 1.5714rem + 1.7857vw, 3rem); /* 32–48px */
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+
+  --text-display: clamp(1.75rem, 1.5357rem + 0.8929vw, 2.25rem); /* 28–36px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --leading-subheading: 0.85;
+
+  /* All-caps text needs looser letter spacing than mixed case. */
+  --tracking-caps: 0.04em;
+
+  /* Vertical rhythm between blocks of text */
+  --spacing-paragraph: 1.25em; /* about one line of body text */
+  --spacing-section: clamp(4rem, 10.5vw, 6rem); /* 64–96px */
+}
 
 @layer base {
-	h1 {
-		@apply text-3xl font-semibold tracking-tight;
-	}
-	h2 {
-		@apply mt-10 text-2xl font-semibold;
-	}
-	h3 {
-		@apply mt-8 text-xl font-semibold;
-	}
-	blockquote {
-		@apply border-l-4 border-neutral-300 pl-4 italic;
-	}
-	.prose-like ul {
-		@apply list-disc pl-6;
-	}
-	.prose-like ol {
-		@apply list-decimal pl-6;
-	}
+  body {
+    @apply font-sans text-body;
+  }
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+  }
+  h4 {
+    @apply text-h4;
+  }
+  h5 {
+    @apply text-h5;
+  }
+  strong {
+    @apply font-semibold;
+  }
+}
+
+/* Long-form post text, as the old post renderer styled it. */
+@utility prose-content {
+  @apply font-content text-body;
+
+  & > p,
+  & > blockquote,
+  & > ul,
+  & > ol,
+  & > h5 {
+    @apply mt-paragraph;
+  }
+  & > h1,
+  & > h2 {
+    @apply mt-section font-sans;
+  }
+  & > h3,
+  & > h4 {
+    @apply mt-16 font-sans;
+  }
+  & > h5 {
+    @apply font-sans;
+  }
+  & > :first-child {
+    @apply mt-0;
+  }
+  & blockquote {
+    @apply pl-[8.333%] italic;
+  }
+  & ul,
+  & ol {
+    @apply space-y-1 pl-4;
+  }
+  & ul {
+    @apply list-disc;
+  }
+  & ol {
+    @apply list-decimal;
+  }
+  & li > ul,
+  & li > ol {
+    @apply mt-1;
+  }
 }

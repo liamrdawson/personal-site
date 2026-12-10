@@ -29,14 +29,14 @@ const components: PortableTextComponents = {
       </div>
     ),
     code: ({ value }: { value: { code?: string; language?: string } }) => (
-      <pre className="my-6 overflow-x-auto rounded bg-neutral-900 p-4 text-sm text-neutral-100">
+      <pre className="mt-paragraph overflow-x-auto rounded-sm bg-neutral-900 p-4 text-small text-neutral-100">
         <code data-language={value.language}>{value.code}</code>
       </pre>
     ),
   },
   marks: {
     code: ({ children }) => (
-      <code className="rounded bg-neutral-100 px-1 py-0.5 text-[0.9em]">
+      <code className="rounded-sm bg-neutral-900 p-1 text-small text-white">
         {children}
       </code>
     ),
@@ -46,7 +46,7 @@ const components: PortableTextComponents = {
       return (
         <a
           href={href}
-          className="underline underline-offset-4"
+          className="border-b border-current transition-colors duration-250 ease-out hover:border-transparent"
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {children}
@@ -58,7 +58,7 @@ const components: PortableTextComponents = {
 
 export function PostBody({ value }: { value: PostBodyValue }) {
   return (
-    <div className="prose-like space-y-5 leading-relaxed">
+    <div className="prose-content">
       <PortableText value={value} components={components} />
     </div>
   );

@@ -6,15 +6,15 @@ import { structureTool } from "sanity/structure";
 import { schemaTypes } from "./schemaTypes";
 
 export default defineConfig({
-	name: "default",
-	title: "liamrdawson",
+  name: "default",
+  title: "liamrdawson",
 
-	projectId: "e63pgpnq",
-	dataset: "production",
+  projectId: "e63pgpnq",
+  dataset: "production",
 
-	plugins: [structureTool(), visionTool(), codeInput()],
+  plugins: [structureTool(), visionTool(), codeInput()],
 
-	schema: {
-		types: schemaTypes,
-	},
+  schema: {
+    types: schemaTypes,
+  },
 });
