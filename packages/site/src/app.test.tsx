@@ -25,6 +25,15 @@ describe("site", () => {
             title: post.title,
             description: `About ${post.title}`,
             publishedAt: "2026-01-02T00:00:00Z",
+            mainImage: {
+              alt: `Photo for ${post.title}`,
+              asset: {
+                _type: "reference",
+                _ref: "image-abc123-1400x1000-jpg",
+              },
+              crop: null,
+              hotspot: null,
+            },
             body: [
               {
                 _type: "block",
@@ -63,6 +72,9 @@ describe("site", () => {
       await screen.findByRole("heading", { level: 1, name: "Second post" }),
     ).toBeVisible();
     expect(screen.getByText("Hello from the body")).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: "Photo for Second post" }),
+    ).toHaveAttribute("src", expect.stringContaining("abc123-1400x1000.jpg"));
     expect(router.state.location.pathname).toBe("/blog/second-post");
     expect(getPost).toHaveBeenCalledWith({ data: { slug: "second-post" } });
   });

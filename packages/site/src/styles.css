@@ -68,6 +68,30 @@
   /* Vertical rhythm between blocks of text */
   --spacing-paragraph: 1.25em; /* about one line of body text */
   --spacing-section: clamp(4rem, 10.5vw, 6rem); /* 64–96px */
+
+  /* Image reveal, as on the previous site */
+  --ease-in-out-soft: cubic-bezier(0.72, 0, 0.28, 1);
+  --animate-asset-slide-up: asset-slide-up 1s var(--ease-in-out-soft) 0.35s both;
+  --animate-asset-slide-down: asset-slide-down 1s var(--ease-in-out-soft) 0.35s
+    both;
+
+  @keyframes asset-slide-up {
+    from {
+      transform: translateY(102%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes asset-slide-down {
+    from {
+      transform: translateY(-100%) scale3d(1.25, 1.25, 1);
+    }
+    to {
+      transform: translateY(0) scale3d(1, 1, 1);
+    }
+  }
 }
 
 @layer base {

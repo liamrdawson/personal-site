@@ -14,6 +14,13 @@ test("home lists posts and opens one when clicked", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/blog\/[^/]+$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  // Header photo is shown and its reveal animation completes.
+  await expect(
+    page.getByRole("article").getByRole("img").first(),
+  ).toBeVisible();
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState === "finished"),
+  );
   await expect(page).toHaveTitle(new RegExp(title.replace(/[()]/g, "\\$&")));
 });
 

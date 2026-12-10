@@ -360,12 +360,18 @@ export type POSTS_QUERY_RESULT = Array<{
 
 // Source: ../site/src/lib/sanity/queries.ts
 // Variable: POST_QUERY
-// Query: *[	_type == "post" && slug.current == $slug][0] {	_id,	title,	description,	publishedAt,	body[] {		_type == "block" => { ... },		_type == "code" => { ... },		_type == "image" => { _type, _key, alt, asset, crop, hotspot },		_type == "gallery" => {			_type,			_key,			display,			images[] { _type, _key, alt, asset, crop, hotspot }		}	}}
+// Query: *[	_type == "post" && slug.current == $slug][0] {	_id,	title,	description,	publishedAt,	mainImage { alt, asset, crop, hotspot },	body[] {		_type == "block" => { ... },		_type == "code" => { ... },		_type == "image" => { _type, _key, alt, asset, crop, hotspot },		_type == "gallery" => {			_type,			_key,			display,			images[] { _type, _key, alt, asset, crop, hotspot }		}	}}
 export type POST_QUERY_RESULT = {
   _id: string;
   title: string;
   description: string;
   publishedAt: string | null;
+  mainImage: {
+    alt: string;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+  } | null;
   body: Array<
     | {
         children?: Array<{
@@ -421,7 +427,7 @@ export type POST_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '*[\n\t_type == "post" && defined(slug.current)\n] | order(publishedAt desc) {\n\t_id,\n\ttitle,\n\t"slug": slug.current,\n\tpublishedAt\n}': POSTS_QUERY_RESULT;
-    '*[\n\t_type == "post" && slug.current == $slug\n][0] {\n\t_id,\n\ttitle,\n\tdescription,\n\tpublishedAt,\n\tbody[] {\n\t\t_type == "block" => { ... },\n\t\t_type == "code" => { ... },\n\t\t_type == "image" => { _type, _key, alt, asset, crop, hotspot },\n\t\t_type == "gallery" => {\n\t\t\t_type,\n\t\t\t_key,\n\t\t\tdisplay,\n\t\t\timages[] { _type, _key, alt, asset, crop, hotspot }\n\t\t}\n\t}\n}': POST_QUERY_RESULT;
+    '*[\n\t_type == "post" && slug.current == $slug\n][0] {\n\t_id,\n\ttitle,\n\tdescription,\n\tpublishedAt,\n\tmainImage { alt, asset, crop, hotspot },\n\tbody[] {\n\t\t_type == "block" => { ... },\n\t\t_type == "code" => { ... },\n\t\t_type == "image" => { _type, _key, alt, asset, crop, hotspot },\n\t\t_type == "gallery" => {\n\t\t\t_type,\n\t\t\t_key,\n\t\t\tdisplay,\n\t\t\timages[] { _type, _key, alt, asset, crop, hotspot }\n\t\t}\n\t}\n}': POST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

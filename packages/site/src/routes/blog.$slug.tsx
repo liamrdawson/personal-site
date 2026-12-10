@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PostBody } from "#/components/PostBody";
+import { SlidingImage } from "#/components/SlidingImage";
 import { getPost } from "#/lib/sanity/api";
+import { urlFor } from "#/lib/sanity/image";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -16,6 +18,18 @@ export const Route = createFileRoute("/blog/$slug")({
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.description },
           { property: "og:type", content: "article" },
+          ...(loaderData.mainImage?.asset
+            ? [
+                {
+                  property: "og:image",
+                  content: urlFor(loaderData.mainImage)
+                    .width(1200)
+                    .height(630)
+                    .fit("crop")
+                    .url(),
+                },
+              ]
+            : []),
         ]
       : [],
   }),
@@ -37,6 +51,12 @@ function BlogPost() {
             dateStyle: "long",
           })}
         </time>
+      )}
+      {post.mainImage && (
+        // Keyed by post so the reveal replays when moving between posts.
+        <div key={post._id} className="mt-8">
+          <SlidingImage image={post.mainImage} />
+        </div>
       )}
       {post.body && (
         <div className="mt-paragraph">
