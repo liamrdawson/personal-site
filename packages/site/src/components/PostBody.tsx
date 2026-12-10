@@ -58,7 +58,7 @@ const components: PortableTextComponents = {
 
 export function PostBody({ value }: { value: PostBodyValue }) {
   return (
-    <div className="prose-like space-y-5 leading-relaxed">
+    <div className="prose-like space-y-5 font-content leading-relaxed">
       <PortableText value={value} components={components} />
     </div>
   );

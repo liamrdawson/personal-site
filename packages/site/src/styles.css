@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+
+@theme {
+  /* Same fonts as the previous site: Avenir Next for UI and headings, Newsreader for post content. */
+  --font-sans: "Avenir Next", sans-serif;
+  --font-content: "Newsreader Variable", serif;
+}
 
 @layer base {
   h1 {
