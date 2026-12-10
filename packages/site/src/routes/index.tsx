@@ -12,7 +12,7 @@ function Home() {
 
   return (
     <>
-      <h1 className="mb-8">Posts</h1>
+      <h1 className="mb-4">Posts</h1>
       <PostList posts={posts} />
     </>
   );
