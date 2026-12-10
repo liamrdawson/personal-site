@@ -1,12 +1,14 @@
 @import "tailwindcss";
 @import "@fontsource-variable/nunito-sans/opsz.css";
-@import "@fontsource-variable/newsreader";
-@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
 
 /*
- * Type scale and text styles carried over from the previous site.
- * Sizes are in standard rems (1rem = 16px); the old site used a 62.5% root,
- * so its 1.6rem is 1rem here. Sizes step up at the `lg` breakpoint (1024px).
+ * Type scale, based on the previous site's scale.
+ * Sizes are in rems (1rem = 16px) and scale fluidly between a 384px and a
+ * 1280px viewport, from the old site's mobile size to its desktop size.
+ * Both fonts load with their optical size axis, which browsers apply
+ * automatically (font-optical-sizing: auto).
  */
 @theme {
   --font-sans: "Nunito Sans Variable", sans-serif;
@@ -15,66 +17,58 @@
   /* Only the site's own scale: no default text-sm, text-xl, etc. */
   --text-*: initial;
 
+  /* Nunito Sans runs lighter than Avenir Next: 700/800 here match its 600/700. */
+
   --text-small: 0.875rem; /* 14px */
   --text-small--line-height: 1.5;
-  --text-small--letter-spacing: -0.02em;
+  --text-small--letter-spacing: 0;
 
-  --text-body: 1rem; /* 16px, 18px on lg */
-  --text-body--line-height: 1.75;
-  --text-body--letter-spacing: -0.01em;
+  --text-body: clamp(1rem, 0.9464rem + 0.2232vw, 1.125rem); /* 16–18px */
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
 
-  --text-large: 1.125rem; /* 18px, 24px on lg */
-  --text-large--line-height: 1.8;
-  --text-large--letter-spacing: -0.04em;
+  --text-large: clamp(1.125rem, 0.9643rem + 0.6696vw, 1.5rem); /* 18–24px */
+  --text-large--line-height: 1.55;
+  --text-large--letter-spacing: -0.01em;
 
-  --text-h5: 1.125rem; /* 18px, 24px on lg */
+  --text-h5: clamp(1.125rem, 0.9643rem + 0.6696vw, 1.5rem); /* 18–24px */
   --text-h5--line-height: 1.1;
   --text-h5--letter-spacing: -0.02em;
-  --text-h5--font-weight: 600;
+  --text-h5--font-weight: 700;
 
-  --text-h4: 1.5rem; /* 24px, 28px on lg */
+  --text-h4: clamp(1.5rem, 1.3929rem + 0.4464vw, 1.75rem); /* 24–28px */
   --text-h4--line-height: 1.1;
   --text-h4--letter-spacing: -0.02em;
-  --text-h4--font-weight: 600;
+  --text-h4--font-weight: 700;
 
-  --text-h3: 1.75rem; /* 28px, 32px on lg */
+  --text-h3: clamp(1.75rem, 1.6429rem + 0.4464vw, 2rem); /* 28–32px */
   --text-h3--line-height: 1.1;
   --text-h3--letter-spacing: -0.035em;
-  --text-h3--font-weight: 600;
+  --text-h3--font-weight: 700;
 
-  --text-h2: 2rem; /* 32px, 40px on lg */
+  --text-h2: clamp(2rem, 1.7857rem + 0.8929vw, 2.5rem); /* 32–40px */
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.035em;
-  --text-h2--font-weight: 600;
+  --text-h2--font-weight: 700;
 
-  --text-h1: 2.5rem; /* 40px, 48px on lg */
+  --text-h1: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
   --text-h1--line-height: 1.1;
   --text-h1--letter-spacing: -0.05em;
-  --text-h1--font-weight: 600;
+  --text-h1--font-weight: 700;
 
-  --text-display: 2.5rem; /* 40px, 48px on lg */
+  --text-display: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.05em;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 800;
 
   --leading-subheading: 0.85;
 
-  /* Vertical rhythm between blocks of text */
-  --spacing-paragraph: 2rem; /* 32px */
-  --spacing-section: clamp(4rem, 10.5vw, 6rem); /* 64–96px */
-}
+  /* All-caps text needs looser letter spacing than mixed case. */
+  --tracking-caps: 0.04em;
 
-@media (width >= 64rem) {
-  :root {
-    --text-body: 1.125rem;
-    --text-large: 1.5rem;
-    --text-h5: 1.5rem;
-    --text-h4: 1.75rem;
-    --text-h3: 2rem;
-    --text-h2: 2.5rem;
-    --text-h1: 3rem;
-    --text-display: 3rem;
-  }
+  /* Vertical rhythm between blocks of text */
+  --spacing-paragraph: 1.25em; /* about one line of body text */
+  --spacing-section: clamp(4rem, 10.5vw, 6rem); /* 64–96px */
 }
 
 @layer base {
