@@ -1,5 +1,5 @@
 packages:
-  - packages/cms
-  - packages/site
-onlyBuiltDependencies:
-  - esbuild
+  - packages/*
+allowBuilds:
+  esbuild: true
+  lightningcss: true

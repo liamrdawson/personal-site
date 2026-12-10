@@ -1,6 +1,15 @@
 node_modules
 dist
-build
-# Local Netlify folder
-.netlify
+.output
+.nitro
+.tanstack
+.sanity
+*.tsbuildinfo
+.env
+.env.local
+*.local
 .DS_Store
+
+# Playwright
+test-results
+playwright-report

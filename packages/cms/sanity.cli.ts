@@ -1,13 +1,15 @@
-import {defineCliConfig} from 'sanity/cli'
+import { defineCliConfig } from "sanity/cli";
 
 export default defineCliConfig({
-  api: {
-    projectId: 'e63pgpnq',
-    dataset: 'production'
-  },
-  /**
-   * Enable auto-updates for studios.
-   * Learn more at https://www.sanity.io/docs/cli#auto-updates
-   */
-  autoUpdates: true,
-})
+	api: {
+		projectId: "e63pgpnq",
+		dataset: "production",
+	},
+	autoUpdates: true,
+	typegen: {
+		path: "../site/src/**/*.{ts,tsx}",
+		schema: "schema.json",
+		generates: "../site/src/lib/sanity/sanity.types.ts",
+		overloadClientMethods: true,
+	},
+});
