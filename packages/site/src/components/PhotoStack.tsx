@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { urlFor } from "#/lib/sanity/image";
 import type { PostBodyValue } from "./PostBody";
 
@@ -43,36 +43,91 @@ function dimensions(photo: Photo) {
   };
 }
 
+/** How far a finger must travel sideways to count as a swipe, in px. */
+const SWIPE_DISTANCE = 40;
+
 /**
- * A loose pile of photos, as on the previous site. Hover over a photo (or tap
- * or focus it) to bring it to the front; leaving the pile puts the first photo
- * back on top.
+ * A loose pile of photos, as on the previous site.
+ * - Mouse: hover over a photo to bring it to the front; leaving the pile puts
+ *   the first photo back on top.
+ * - Touch: tap anywhere on the pile for the next photo, or swipe left/right to
+ *   go forward/back.
+ * - Keyboard and screen readers: focus or activate a photo to bring it forward.
  */
 export function PhotoStack({ gallery }: { gallery: Gallery }) {
   const photos = (gallery.images ?? []).filter((p) => p.asset).slice(0, 4);
   const [front, setFront] = useState<number | null>(null);
+  // The pointer currently pressed on the pile, to tell taps and swipes apart
+  // from mouse clicks and keyboard focus.
+  const press = useRef<{ type: string; x: number; y: number; at: number }>(
+    null,
+  );
+  const swiped = useRef(false);
   const layout = LAYOUTS[photos.length];
   if (!layout) return null;
 
+  const count = photos.length;
+  const current = front ?? 0;
+  const step = (by: number) => setFront((current + by + count) % count);
+  const byPointer = () =>
+    press.current !== null && Date.now() - press.current.at < 1000;
+  const byTouch = () => byPointer() && press.current?.type !== "mouse";
+
   return (
-    <div
-      className="mt-paragraph grid grid-cols-12 gap-x-4 lg:gap-x-6"
+    <figure
+      aria-label={`Photo stack, ${count} photos`}
+      className="mt-paragraph grid touch-pan-y grid-cols-12 gap-x-4 lg:gap-x-6"
+      onPointerDown={(e) => {
+        press.current = {
+          type: e.pointerType,
+          x: e.clientX,
+          y: e.clientY,
+          at: Date.now(),
+        };
+        swiped.current = false;
+      }}
+      onPointerUp={(e) => {
+        const start = press.current;
+        if (!start || start.type === "mouse") return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        if (Math.abs(dx) > SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy)) {
+          swiped.current = true;
+          press.current = null;
+          step(dx < 0 ? 1 : -1);
+        }
+      }}
+      onPointerCancel={() => {
+        press.current = null;
+      }}
       onPointerLeave={(e) => {
         if (e.pointerType === "mouse") setFront(null);
       }}
     >
       {photos.map((photo, i) => {
         const [start, end, offset] = layout[i];
-        const onTop = front === null ? i === 0 : front === i;
+        const onTop = current === i;
         const size = dimensions(photo);
         return (
           <button
             key={photo._key}
             type="button"
+            aria-current={onTop}
             data-front={onTop}
-            onPointerEnter={() => setFront(i)}
-            onFocus={() => setFront(i)}
-            onClick={() => setFront(i)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setFront(i);
+            }}
+            onFocus={() => {
+              // Focus from a tap is handled by the click; this is keyboard focus.
+              if (!byPointer()) setFront(i);
+            }}
+            onClick={() => {
+              if (!swiped.current) {
+                if (byTouch()) step(1);
+                else setFront(i);
+              }
+              press.current = null;
+            }}
             className={`relative row-start-1 block self-start outline-offset-4 ${onTop ? "z-10" : "z-0"}`}
             style={{
               gridColumn: `${start} / ${end}`,
@@ -94,6 +149,10 @@ export function PhotoStack({ gallery }: { gallery: Gallery }) {
           </button>
         );
       })}
-    </div>
+      <p aria-live="polite" className="sr-only">
+        {front !== null &&
+          `Photo ${current + 1} of ${count}: ${photos[current].alt}`}
+      </p>
+    </figure>
   );
 }
