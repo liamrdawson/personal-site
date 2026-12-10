@@ -18,6 +18,7 @@ export const POST_QUERY = defineQuery(`*[
 	title,
 	description,
 	publishedAt,
+	mainImage { alt, asset, crop, hotspot },
 	body[] {
 		_type == "block" => { ... },
 		_type == "code" => { ... },

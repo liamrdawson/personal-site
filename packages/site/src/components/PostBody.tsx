@@ -1,6 +1,7 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { urlFor } from "#/lib/sanity/image";
 import type { POST_QUERY_RESULT } from "#/lib/sanity/sanity.types";
+import { PhotoStack } from "./PhotoStack";
 
 export type PostBodyValue = NonNullable<NonNullable<POST_QUERY_RESULT>["body"]>;
 
@@ -21,13 +22,7 @@ function BodyImage({ value }: { value: SanityImage }) {
 const components: PortableTextComponents = {
   types: {
     image: ({ value }) => <BodyImage value={value} />,
-    gallery: ({ value }: { value: { images?: SanityImage[] } }) => (
-      <div className="my-8 grid gap-4 sm:grid-cols-2">
-        {value.images?.map((image, i) => (
-          <BodyImage key={image._key ?? i} value={image} />
-        ))}
-      </div>
-    ),
+    gallery: ({ value }) => <PhotoStack gallery={value} />,
     code: ({ value }: { value: { code?: string; language?: string } }) => (
       <pre className="mt-paragraph overflow-x-auto rounded-sm bg-neutral-900 p-4 text-small text-neutral-100">
         <code data-language={value.language}>{value.code}</code>
