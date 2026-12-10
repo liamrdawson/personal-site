@@ -19,11 +19,11 @@
 
   /* Nunito Sans runs lighter than Avenir Next: 700/800 here match its 600/700. */
 
-  --text-small: 0.875rem; /* 14px */
+  --text-small: 0.9375rem; /* 15px */
   --text-small--line-height: 1.5;
   --text-small--letter-spacing: 0;
 
-  --text-body: clamp(1rem, 0.9464rem + 0.2232vw, 1.125rem); /* 16–18px */
+  --text-body: clamp(1.0625rem, 0.9821rem + 0.3348vw, 1.25rem); /* 17–20px */
   --text-body--line-height: 1.6;
   --text-body--letter-spacing: 0;
 
