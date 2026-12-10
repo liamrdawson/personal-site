@@ -4,9 +4,8 @@
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 
 /*
- * Type scale, based on the previous site's scale.
- * Sizes are in rems (1rem = 16px) and scale fluidly between a 384px and a
- * 1280px viewport, from the old site's mobile size to its desktop size.
+ * Type scale. Sizes are in rems (1rem = 16px) and scale fluidly from their
+ * phone size at a 384px viewport to their desktop size at 1280px.
  * Newsreader loads with its optical size axis, which browsers apply
  * automatically (font-optical-sizing: auto).
  */
@@ -31,32 +30,32 @@
   --text-large--line-height: 1.55;
   --text-large--letter-spacing: -0.01em;
 
-  --text-h5: clamp(1.125rem, 0.9643rem + 0.6696vw, 1.5rem); /* 18–24px */
+  --text-h5: clamp(1.125rem, 1.0714rem + 0.2232vw, 1.25rem); /* 18–20px */
   --text-h5--line-height: 1.1;
   --text-h5--letter-spacing: -0.01em;
   --text-h5--font-weight: 600;
 
-  --text-h4: clamp(1.5rem, 1.3929rem + 0.4464vw, 1.75rem); /* 24–28px */
+  --text-h4: clamp(1.25rem, 1.1964rem + 0.2232vw, 1.375rem); /* 20–22px */
   --text-h4--line-height: 1.1;
   --text-h4--letter-spacing: -0.01em;
   --text-h4--font-weight: 600;
 
-  --text-h3: clamp(1.75rem, 1.6429rem + 0.4464vw, 2rem); /* 28–32px */
+  --text-h3: clamp(1.375rem, 1.2679rem + 0.4464vw, 1.625rem); /* 22–26px */
   --text-h3--line-height: 1.1;
   --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 600;
 
-  --text-h2: clamp(2rem, 1.7857rem + 0.8929vw, 2.5rem); /* 32–40px */
+  --text-h2: clamp(1.625rem, 1.4643rem + 0.6696vw, 2rem); /* 26–32px */
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.015em;
   --text-h2--font-weight: 600;
 
-  --text-h1: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
+  --text-h1: clamp(2rem, 1.5714rem + 1.7857vw, 3rem); /* 32–48px */
   --text-h1--line-height: 1.1;
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 600;
 
-  --text-display: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
+  --text-display: clamp(1.75rem, 1.5357rem + 0.8929vw, 2.25rem); /* 28–36px */
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
