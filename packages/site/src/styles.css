@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/nunito-sans/opsz.css";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 
@@ -7,17 +7,17 @@
  * Type scale, based on the previous site's scale.
  * Sizes are in rems (1rem = 16px) and scale fluidly between a 384px and a
  * 1280px viewport, from the old site's mobile size to its desktop size.
- * Both fonts load with their optical size axis, which browsers apply
+ * Newsreader loads with its optical size axis, which browsers apply
  * automatically (font-optical-sizing: auto).
  */
 @theme {
-  --font-sans: "Nunito Sans Variable", sans-serif;
+  --font-sans: "Figtree Variable", sans-serif;
   --font-content: "Newsreader Variable", serif;
 
   /* Only the site's own scale: no default text-sm, text-xl, etc. */
   --text-*: initial;
 
-  /* Nunito Sans runs lighter than Avenir Next: 700/800 here match its 600/700. */
+  /* Headings: Figtree, with only light tightening so letters do not touch. */
 
   --text-small: 0.9375rem; /* 15px */
   --text-small--line-height: 1.5;
@@ -33,33 +33,33 @@
 
   --text-h5: clamp(1.125rem, 0.9643rem + 0.6696vw, 1.5rem); /* 18–24px */
   --text-h5--line-height: 1.1;
-  --text-h5--letter-spacing: -0.02em;
-  --text-h5--font-weight: 700;
+  --text-h5--letter-spacing: -0.01em;
+  --text-h5--font-weight: 600;
 
   --text-h4: clamp(1.5rem, 1.3929rem + 0.4464vw, 1.75rem); /* 24–28px */
   --text-h4--line-height: 1.1;
-  --text-h4--letter-spacing: -0.02em;
-  --text-h4--font-weight: 700;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 600;
 
   --text-h3: clamp(1.75rem, 1.6429rem + 0.4464vw, 2rem); /* 28–32px */
   --text-h3--line-height: 1.1;
-  --text-h3--letter-spacing: -0.035em;
-  --text-h3--font-weight: 700;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
 
   --text-h2: clamp(2rem, 1.7857rem + 0.8929vw, 2.5rem); /* 32–40px */
   --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.035em;
-  --text-h2--font-weight: 700;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
 
   --text-h1: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
   --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.05em;
-  --text-h1--font-weight: 700;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
 
   --text-display: clamp(2.5rem, 2.2857rem + 0.8929vw, 3rem); /* 40–48px */
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.05em;
-  --text-display--font-weight: 800;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
 
   --leading-subheading: 0.85;
 

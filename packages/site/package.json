@@ -14,8 +14,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
-    "@fontsource-variable/nunito-sans": "^5.3.1",
     "@portabletext/react": "^8.0.2",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
