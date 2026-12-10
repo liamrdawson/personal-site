@@ -14,7 +14,8 @@
     "typecheck": "pnpm --recursive typecheck",
     "test": "pnpm --filter @liamrdawsonweb/site test",
     "test:e2e": "pnpm --filter @liamrdawsonweb/site test:e2e",
-    "typegen": "pnpm --filter @liamrdawsonweb/cms typegen"
+    "typegen": "pnpm --filter @liamrdawsonweb/cms typegen",
+    "deploy": "pnpm --filter @liamrdawsonweb/site run deploy"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

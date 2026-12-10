@@ -3,6 +3,7 @@ dist
 .output
 .nitro
 .tanstack
+.wrangler
 .sanity
 *.tsbuildinfo
 .env
