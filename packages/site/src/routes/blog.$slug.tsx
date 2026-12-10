@@ -3,6 +3,7 @@ import { PostBody } from "#/components/PostBody";
 import { SlidingImage } from "#/components/SlidingImage";
 import { getPost } from "#/lib/sanity/api";
 import { urlFor } from "#/lib/sanity/image";
+import { pageAddress } from "#/lib/site";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -10,29 +11,33 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return post;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Liam Dawson` },
-          { name: "description", content: loaderData.description },
-          { property: "og:title", content: loaderData.title },
-          { property: "og:description", content: loaderData.description },
-          { property: "og:type", content: "article" },
-          ...(loaderData.mainImage?.asset
-            ? [
-                {
-                  property: "og:image",
-                  content: urlFor(loaderData.mainImage)
-                    .width(1200)
-                    .height(630)
-                    .fit("crop")
-                    .url(),
-                },
-              ]
-            : []),
-        ]
-      : [],
-  }),
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return {};
+    const address = pageAddress(`/blog/${params.slug}`);
+    return {
+      links: address.links,
+      meta: [
+        { title: `${loaderData.title} | Liam Dawson` },
+        { name: "description", content: loaderData.description },
+        { property: "og:title", content: loaderData.title },
+        { property: "og:description", content: loaderData.description },
+        { property: "og:type", content: "article" },
+        ...address.meta,
+        ...(loaderData.mainImage?.asset
+          ? [
+              {
+                property: "og:image",
+                content: urlFor(loaderData.mainImage)
+                  .width(1200)
+                  .height(630)
+                  .fit("crop")
+                  .url(),
+              },
+            ]
+          : []),
+      ],
+    };
+  },
   component: BlogPost,
 });
 
