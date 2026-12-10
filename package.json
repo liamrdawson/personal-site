@@ -1,23 +1,23 @@
 {
-	"name": "liamrdawsonweb",
-	"private": true,
-	"type": "module",
-	"packageManager": "pnpm@12.28.0",
-	"engines": {
-		"node": ">=26.15.0"
-	},
-	"scripts": {
-		"dev": "pnpm --parallel --filter './packages/*' dev",
-		"build": "pnpm --filter @liamrdawsonweb/site build",
-		"check": "biome check",
-		"check:fix": "biome check --write",
-		"typecheck": "pnpm --recursive typecheck",
-		"test": "pnpm --filter @liamrdawsonweb/site test",
-		"test:e2e": "pnpm --filter @liamrdawsonweb/site test:e2e",
-		"typegen": "pnpm --filter @liamrdawsonweb/cms typegen"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
-		"typescript": "^6.0.3"
-	}
+  "name": "liamrdawsonweb",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter './packages/*' dev",
+    "build": "pnpm --filter @liamrdawsonweb/site build",
+    "check": "biome check",
+    "check:fix": "biome check --write",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --filter @liamrdawsonweb/site test",
+    "test:e2e": "pnpm --filter @liamrdawsonweb/site test:e2e",
+    "typegen": "pnpm --filter @liamrdawsonweb/cms typegen"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "typescript": "^6.0.3"
+  }
 }

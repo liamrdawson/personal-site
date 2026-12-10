@@ -1,45 +1,45 @@
 {
-	"name": "@liamrdawsonweb/site",
-	"private": true,
-	"type": "module",
-	"imports": {
-		"#/*": "./src/*"
-	},
-	"scripts": {
-		"dev": "vite dev --port 3000",
-		"build": "vite build",
-		"preview": "vite preview",
-		"typecheck": "tsc",
-		"test": "vitest",
-		"test:e2e": "playwright test"
-	},
-	"dependencies": {
-		"@portabletext/react": "^8.0.2",
-		"@sanity/client": "^8.18.0",
-		"@sanity/image-url": "^2.2.0",
-		"@tailwindcss/vite": "^4.3.5",
-		"@tanstack/react-router": "1.171.0",
-		"@tanstack/react-start": "1.170.1",
-		"groq": "^7.0.0",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1",
-		"tailwindcss": "^4.3.5"
-	},
-	"devDependencies": {
-		"@playwright/test": "^1.65.2",
-		"@tanstack/devtools-vite": "^0.8.7",
-		"@tanstack/react-devtools": "^0.10.15",
-		"@tanstack/react-router-devtools": "^1.167.5",
-		"@testing-library/jest-dom": "^8.0.0",
-		"@testing-library/react": "^16.3.3",
-		"@testing-library/user-event": "^14.6.14",
-		"@types/node": "^26.6.11",
-		"@types/react": "^19.3.3",
-		"@types/react-dom": "^19.3.0",
-		"@vitejs/plugin-react": "^6.3.1",
-		"jsdom": "^31.0.1",
-		"typescript": "^6.0.3",
-		"vite": "^8.4.2",
-		"vitest": "^5.1.2"
-	}
+  "name": "@liamrdawsonweb/site",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "groq": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tanstack/devtools-vite": "^0.8.7",
+    "@tanstack/react-devtools": "^0.10.15",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
 }
