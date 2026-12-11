@@ -14,7 +14,7 @@ function BodyImage({ value }: { value: SanityImage }) {
       src={urlFor(value).width(1200).fit("max").url()}
       alt={value.alt ?? ""}
       loading="lazy"
-      className="my-8 w-full rounded"
+      className="my-8 w-full"
     />
   );
 }
@@ -23,17 +23,27 @@ const components: PortableTextComponents = {
   types: {
     image: ({ value }) => <BodyImage value={value} />,
     gallery: ({ value }) => <PhotoStack gallery={value} />,
-    code: ({ value }: { value: { code?: string; language?: string } }) => (
-      <pre className="mt-paragraph overflow-x-auto rounded-sm bg-neutral-900 p-4 text-small text-neutral-100">
-        <code data-language={value.language}>{value.code}</code>
-      </pre>
-    ),
+    code: ({
+      value,
+    }: {
+      value: { code?: string; language?: string; html?: string };
+    }) =>
+      value.html ? (
+        <div
+          className="mt-paragraph text-small [&>pre]:overflow-x-auto [&>pre]:p-4"
+          data-language={value.language}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki's output, made on the server; it escapes the code.
+          dangerouslySetInnerHTML={{ __html: value.html }}
+        />
+      ) : (
+        <pre className="mt-paragraph overflow-x-auto bg-paper-deep p-4 text-small">
+          <code data-language={value.language}>{value.code}</code>
+        </pre>
+      ),
   },
   marks: {
     code: ({ children }) => (
-      <code className="rounded-sm bg-neutral-900 p-1 text-small text-white">
-        {children}
-      </code>
+      <code className="bg-paper-deep px-1 py-0.5 text-small">{children}</code>
     ),
     link: ({ value, children }) => {
       const href: string = value?.href ?? "#";

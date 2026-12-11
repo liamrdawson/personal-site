@@ -50,7 +50,7 @@ function BlogPost() {
       {post.publishedAt && (
         <time
           dateTime={post.publishedAt}
-          className="mt-2 block text-small text-neutral-500"
+          className="mt-2 block text-small text-ink-muted"
         >
           {new Date(post.publishedAt).toLocaleDateString("en-GB", {
             dateStyle: "long",

@@ -2,6 +2,9 @@
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/400-italic.css";
+@import "@fontsource/commit-mono/700.css";
 
 /*
  * Type scale. Sizes are in rems (1rem = 16px) and scale fluidly from their
@@ -12,6 +15,21 @@
 @theme {
   --font-sans: "Figtree Variable", sans-serif;
   --font-content: "Newsreader Variable", serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+
+  /*
+   * Black and white, softened: a warm off-white like paper, and ink that is
+   * not quite black. Contrast: ink 13:1, ink-muted 5:1 (WCAG AA and above).
+   */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: oklch(0.975 0.009 85);
+  --color-paper-deep: oklch(0.94 0.011 85);
+  --color-ink: oklch(0.29 0.008 75);
+  --color-ink-muted: oklch(0.52 0.009 75);
+  /* Dividing lines: present, but quieter than the text. */
+  --color-rule: oklch(0.72 0.009 75);
 
   /* Only the site's own scale: no default text-sm, text-xl, etc. */
   --text-*: initial;
@@ -160,4 +178,9 @@
   & li > ol {
     @apply mt-1;
   }
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
 }

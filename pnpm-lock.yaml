@@ -228,6 +228,9 @@ importers:
       '@fontsource-variable/newsreader':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/commit-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@portabletext/react':
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
@@ -237,6 +240,12 @@ importers:
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0
+      '@shikijs/langs':
+        specifier: ^4.6.1
+        version: 4.6.1
+      '@shikijs/themes':
+        specifier: ^4.6.1
+        version: 4.6.1
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -255,6 +264,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      shiki:
+        specifier: ^4.6.1
+        version: 4.6.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -1506,6 +1518,9 @@ packages:
 
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource/commit-mono@5.3.1':
+    resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -7833,6 +7848,8 @@ snapshots:
   '@fontsource-variable/figtree@5.3.1': {}
 
   '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource/commit-mono@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

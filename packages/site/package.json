@@ -17,15 +17,19 @@
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/commit-mono": "^5.3.1",
     "@portabletext/react": "^8.0.2",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
+    "@shikijs/langs": "^4.6.1",
+    "@shikijs/themes": "^4.6.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "groq": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

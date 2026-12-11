@@ -8,7 +8,7 @@ export type PostSummary = {
 
 export function PostList({ posts }: { posts: PostSummary[] }) {
   if (posts.length === 0) {
-    return <p className="font-content text-neutral-500">No posts yet.</p>;
+    return <p className="font-content text-ink-muted">No posts yet.</p>;
   }
 
   return (
