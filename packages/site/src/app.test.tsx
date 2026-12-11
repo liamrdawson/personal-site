@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getPost, getPosts } from "#/lib/sanity/api";
@@ -81,6 +81,27 @@ describe("site", () => {
     expect(
       screen.getByRole("link", { name: "First post" }),
     ).not.toHaveTextContent("2025");
+  });
+
+  it("links to GitHub and LinkedIn from the footer", async () => {
+    await renderApp("/");
+    const footer = await screen.findByRole("navigation", { name: "Elsewhere" });
+    expect(
+      within(footer)
+        .getAllByRole("link")
+        .map((l) => l.textContent),
+    ).toEqual(["GitHub", "LinkedIn"]);
+    expect(
+      within(footer).getByRole("link", { name: "GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/liamrdawson");
+  });
+
+  it("ends a post with a way back to all posts, outside the footer", async () => {
+    await renderApp("/blog/first-post");
+    await screen.findByRole("heading", { level: 1, name: "First post" });
+    const back = screen.getByRole("link", { name: "All posts" });
+    expect(back).toHaveAttribute("href", "/");
+    expect(back.closest("footer")).toBeNull();
   });
 
   it("opens a post when its title is clicked", async () => {

@@ -15,3 +15,9 @@ export function pageAddress(path: string) {
     links: [{ rel: "canonical", href: url }],
   };
 }
+
+/** Where else to find me, linked from every page's footer. */
+export const ELSEWHERE = [
+  { name: "GitHub", href: "https://github.com/liamrdawson" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/liamrdawson/" },
+];

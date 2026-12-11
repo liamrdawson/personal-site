@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PostBody } from "#/components/PostBody";
 import { SlidingImage } from "#/components/SlidingImage";
 import { formatDate } from "#/lib/date";
@@ -46,27 +46,35 @@ function BlogPost() {
   const post = Route.useLoaderData();
 
   return (
-    <article>
-      <h1>{post.title}</h1>
-      {post.publishedAt && (
-        <time
-          dateTime={post.publishedAt}
-          className="mt-2 block text-small text-ink-muted"
-        >
-          {formatDate(post.publishedAt)}
-        </time>
-      )}
-      {post.mainImage && (
-        // Keyed by post so the reveal replays when moving between posts.
-        <div key={post._id} className="mt-8">
-          <SlidingImage image={post.mainImage} />
-        </div>
-      )}
-      {post.body && (
-        <div className="mt-paragraph">
-          <PostBody value={post.body} />
-        </div>
-      )}
-    </article>
+    <>
+      <article>
+        <h1>{post.title}</h1>
+        {post.publishedAt && (
+          <time
+            dateTime={post.publishedAt}
+            className="mt-2 block text-small text-ink-muted"
+          >
+            {formatDate(post.publishedAt)}
+          </time>
+        )}
+        {post.mainImage && (
+          // Keyed by post so the reveal replays when moving between posts.
+          <div key={post._id} className="mt-8">
+            <SlidingImage image={post.mainImage} />
+          </div>
+        )}
+        {post.body && (
+          <div className="mt-paragraph">
+            <PostBody value={post.body} />
+          </div>
+        )}
+      </article>
+      {/* The way back once you've finished reading. */}
+      <p className="mt-section font-content">
+        <Link to="/" className="link">
+          All posts
+        </Link>
+      </p>
+    </>
   );
 }

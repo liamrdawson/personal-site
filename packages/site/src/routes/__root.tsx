@@ -2,11 +2,13 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
   createRootRoute,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
+import { Footer } from "#/components/Footer";
 import { Header } from "#/components/Header";
 import { SITE_NAME } from "#/lib/site";
 import appCss from "../styles.css?url";
@@ -26,18 +28,30 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: () => (
-    <p className="text-ink-muted">Sorry, that page doesn't exist.</p>
+    <>
+      <p className="font-content text-ink-muted">
+        Sorry, that page doesn't exist.
+      </p>
+      <p className="mt-paragraph font-content">
+        <Link to="/" className="link">
+          All posts
+        </Link>
+      </p>
+    </>
   ),
 });
 
 export function RootLayout() {
   return (
-    <>
+    // At least the window's height, so the footer sits at the bottom of
+    // short pages rather than partway up.
+    <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className="mx-auto max-w-2xl px-6 py-10">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-10">
         <Outlet />
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }
 
