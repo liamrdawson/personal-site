@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PostBody } from "#/components/PostBody";
 import { SlidingImage } from "#/components/SlidingImage";
+import { formatDate } from "#/lib/date";
 import { getPost } from "#/lib/sanity/api";
 import { urlFor } from "#/lib/sanity/image";
 import { pageAddress } from "#/lib/site";
@@ -50,11 +51,9 @@ function BlogPost() {
       {post.publishedAt && (
         <time
           dateTime={post.publishedAt}
-          className="mt-2 block text-small text-neutral-500"
+          className="mt-2 block text-small text-ink-muted"
         >
-          {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-            dateStyle: "long",
-          })}
+          {formatDate(post.publishedAt)}
         </time>
       )}
       {post.mainImage && (

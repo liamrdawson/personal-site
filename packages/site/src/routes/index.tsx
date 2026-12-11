@@ -24,7 +24,12 @@ function Home() {
 
   return (
     <>
-      <h1 className="mb-4">Posts</h1>
+      <p className="mb-12 font-content">
+        I build event-driven, serverless systems for a living, and write about
+        work, side projects, and the occasional bits of life around it.
+      </p>
+      {/* The list explains itself; the heading is for screen readers. */}
+      <h1 className="sr-only">Posts</h1>
       <PostList posts={posts} />
     </>
   );

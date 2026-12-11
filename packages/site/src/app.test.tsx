@@ -10,8 +10,18 @@ vi.mock("#/lib/sanity/api", () => ({
 }));
 
 const posts = [
-  { _id: "1", title: "First post", slug: "first-post", publishedAt: null },
-  { _id: "2", title: "Second post", slug: "second-post", publishedAt: null },
+  {
+    _id: "1",
+    title: "First post",
+    slug: "first-post",
+    publishedAt: "2025-10-01T09:00:00Z",
+  },
+  {
+    _id: "2",
+    title: "Second post",
+    slug: "second-post",
+    publishedAt: null,
+  },
 ];
 
 describe("site", () => {
@@ -59,6 +69,18 @@ describe("site", () => {
       "/blog/first-post",
     );
     expect(screen.getByRole("link", { name: "Second post" })).toBeVisible();
+  });
+
+  it("lists the year each post came out, with only the title a link", async () => {
+    await renderApp("/");
+
+    const first = (
+      await screen.findByRole("heading", { name: "First post" })
+    ).closest("li");
+    expect(first).toHaveTextContent(/^2025\s*First post$/);
+    expect(
+      screen.getByRole("link", { name: "First post" }),
+    ).not.toHaveTextContent("2025");
   });
 
   it("opens a post when its title is clicked", async () => {

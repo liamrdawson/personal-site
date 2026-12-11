@@ -16,6 +16,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Matches the page's paper colour, for browser toolbars on phones.
+      { name: "theme-color", content: "#f9f6f0" },
       { title: SITE_NAME },
       { property: "og:site_name", content: SITE_NAME },
     ],
@@ -24,7 +26,7 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: () => (
-    <p className="text-neutral-500">Sorry, that page doesn't exist.</p>
+    <p className="text-ink-muted">Sorry, that page doesn't exist.</p>
   ),
 });
 
@@ -45,7 +47,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-white text-neutral-900 antialiased">
+      <body className="bg-paper text-ink antialiased">
         {children}
         {import.meta.env.DEV && (
           <TanStackDevtools
