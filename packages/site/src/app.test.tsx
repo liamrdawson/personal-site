@@ -1,12 +1,13 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getPost, getPosts } from "#/lib/sanity/api";
+import { getAbout, getPost, getPosts } from "#/lib/sanity/api";
 import { renderApp } from "#/test/renderApp";
 
 vi.mock("#/lib/sanity/api", () => ({
   getPosts: vi.fn(),
   getPost: vi.fn(),
+  getAbout: vi.fn(),
 }));
 
 const posts = [
@@ -27,6 +28,25 @@ const posts = [
 describe("site", () => {
   beforeEach(() => {
     vi.mocked(getPosts).mockResolvedValue(posts);
+    vi.mocked(getAbout).mockResolvedValue({
+      description: "About Liam",
+      photos: [1, 2, 3].map((n) => ({
+        _key: `p${n}`,
+        alt: `Portrait ${n}`,
+        asset: { _type: "reference", _ref: `image-abc${n}-600x750-jpg` },
+        crop: null,
+        hotspot: null,
+      })),
+      body: [
+        {
+          _type: "block",
+          _key: "a",
+          style: "normal",
+          markDefs: [],
+          children: [{ _type: "span", _key: "b", text: "Hi, I’m Liam." }],
+        },
+      ],
+    });
     vi.mocked(getPost).mockImplementation(async ({ data }) => {
       const post = posts.find((p) => p.slug === data.slug);
       return post
@@ -122,6 +142,10 @@ describe("site", () => {
       await screen.findByRole("heading", { level: 1, name: "About" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Hi, I’m Liam.")).toBeInTheDocument();
+    // Photos come from Sanity's image CDN, sized for the screen.
+    const photo = screen.getByAltText("Portrait 2");
+    expect(photo.getAttribute("src")).toContain("cdn.sanity.io");
+    expect(photo.getAttribute("srcset")).toContain("1200w");
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(within(nav).getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",
