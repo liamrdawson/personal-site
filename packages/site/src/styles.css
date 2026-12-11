@@ -111,6 +111,11 @@
 }
 
 @layer base {
+  /* Keep room for the scrollbar on every page, so the centred column
+     doesn't shift between short pages and long ones. */
+  html {
+    scrollbar-gutter: stable;
+  }
   body {
     @apply font-sans text-body;
   }
