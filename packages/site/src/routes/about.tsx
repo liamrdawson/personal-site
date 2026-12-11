@@ -1,42 +1,49 @@
-import { createFileRoute } from "@tanstack/react-router";
-import photo1 from "#/assets/about/1.jpg";
-import photo2 from "#/assets/about/2.jpg";
-import photo3 from "#/assets/about/3.jpg";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { PostBody } from "#/components/PostBody";
 import { Slide } from "#/components/SlidingImage";
-import { pageAddress, SITE_NAME, SITE_URL } from "#/lib/site";
+import { getAbout } from "#/lib/sanity/api";
+import { urlFor } from "#/lib/sanity/image";
+import type { ABOUT_QUERY_RESULT } from "#/lib/sanity/sanity.types";
+import { pageAddress, SITE_NAME } from "#/lib/site";
 
-const DESCRIPTION = "About Liam Dawson: husband, father, software engineer.";
+type Photo = NonNullable<NonNullable<ABOUT_QUERY_RESULT>["photos"]>[number];
 
-/** Three 35mm portraits. On phones only the middle one, at full width. */
-const PHOTOS = [
-  {
-    src: photo1,
-    alt: "A blurry black and white 35mm photo of Liam smiling at the camera",
-    wide: true,
-  },
-  {
-    src: photo2,
-    alt: "A black and white 35mm photo of Liam smiling at the camera",
-    wide: false,
-  },
-  {
-    src: photo3,
-    alt: "A blurry black and white 35mm photo of Liam smiling at the camera",
-    wide: true,
-  },
-];
+/** Portrait photos, cropped to 4:5 around their hotspot. */
+const photoUrl = (photo: Photo, width: number) =>
+  urlFor({
+    asset: photo.asset ?? { _ref: "" },
+    crop: photo.crop ?? undefined,
+    hotspot: photo.hotspot ?? undefined,
+  })
+    .width(width)
+    .height(Math.round((width * 5) / 4))
+    .fit("crop")
+    .url();
 
 export const Route = createFileRoute("/about")({
-  head: () => {
+  loader: async () => {
+    const about = await getAbout();
+    if (!about) throw notFound();
+    return about;
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
     const address = pageAddress("/about");
+    const photos = loaderData.photos ?? [];
+    const preview = photos[1] ?? photos[0];
     return {
       meta: [
         { title: `About | ${SITE_NAME}` },
-        { name: "description", content: DESCRIPTION },
+        { name: "description", content: loaderData.description ?? undefined },
         { property: "og:title", content: `About | ${SITE_NAME}` },
-        { property: "og:description", content: DESCRIPTION },
+        {
+          property: "og:description",
+          content: loaderData.description ?? undefined,
+        },
         { property: "og:type", content: "profile" },
-        { property: "og:image", content: new URL(photo2, SITE_URL).href },
+        ...(preview?.asset
+          ? [{ property: "og:image", content: photoUrl(preview, 1200) }]
+          : []),
         ...address.meta,
       ],
       links: address.links,
@@ -46,53 +53,47 @@ export const Route = createFileRoute("/about")({
 });
 
 function About() {
+  const about = Route.useLoaderData();
+  const photos = (about.photos ?? []).filter((photo) => photo.asset);
+
   return (
     <article>
       <h1>About</h1>
-      <div className="mt-8 grid grid-cols-1 gap-4 min-[500px]:grid-cols-3">
-        {PHOTOS.map((photo) => (
-          <div
-            key={photo.src}
-            className={photo.wide ? "hidden min-[500px]:block" : undefined}
-          >
-            <Slide>
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={600}
-                height={750}
-                fetchPriority="high"
-                className="aspect-4/5 w-full object-cover"
-              />
-            </Slide>
-          </div>
-        ))}
-      </div>
-      <div className="mt-paragraph prose-content">
-        <p>Hi, I’m Liam.</p>
-        <p>I’m a husband, father, software engineer, and curious tinkerer.</p>
-        <p>
-          Born and raised in North Wales, I initially worked in the TV industry
-          in London after university, but soon found my true passion in tech.
-          Now based in Winchester, England, I specialise in full-stack web
-          development, helping brands optimise their digital experiences and
-          deliver outstanding customer journeys.
-        </p>
-        <p>
-          I’m fortunate to work in a field where innovation drives change, and I
-          love that I get to use my skills to enhance people’s everyday online
-          experiences and support the scalability of great companies.
-        </p>
-        <p>
-          On this site, I share insights and learnings from my journey in
-          software engineering. From industry trends to personal insights, I
-          enjoy jotting down ideas that might be valuable for others.
-        </p>
-        <p>
-          Outside of work, my favourite things are spending time with my family,
-          photography, and, on the very rare occasion, exercise.
-        </p>
-      </div>
+      {photos.length > 0 && (
+        // Three side by side; on phones only the middle one, at full width.
+        <div className="mt-8 grid grid-cols-1 gap-4 min-[500px]:grid-cols-3">
+          {photos.map((photo, i) => (
+            <div
+              key={photo._key}
+              className={
+                photos.length === 3 && i !== 1
+                  ? "hidden min-[500px]:block"
+                  : undefined
+              }
+            >
+              <Slide>
+                <img
+                  src={photoUrl(photo, 800)}
+                  srcSet={[400, 800, 1200]
+                    .map((w) => `${photoUrl(photo, w)} ${w}w`)
+                    .join(", ")}
+                  sizes="(min-width: 500px) 13rem, calc(100vw - 3rem)"
+                  width={400}
+                  height={500}
+                  alt={photo.alt}
+                  fetchPriority="high"
+                  className="aspect-4/5 w-full object-cover"
+                />
+              </Slide>
+            </div>
+          ))}
+        </div>
+      )}
+      {about.body && (
+        <div className="mt-paragraph">
+          <PostBody value={about.body} />
+        </div>
+      )}
     </article>
   );
 }

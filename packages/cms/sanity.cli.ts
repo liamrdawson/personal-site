@@ -5,7 +5,7 @@ export default defineCliConfig({
     projectId: "e63pgpnq",
     dataset: "production",
   },
-  autoUpdates: true,
+  deployment: { autoUpdates: true },
   typegen: {
     path: "../site/src/**/*.{ts,tsx}",
     schema: "schema.json",

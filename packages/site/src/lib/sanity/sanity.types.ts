@@ -181,6 +181,25 @@ export type Slug = {
   source?: string;
 };
 
+export type About = {
+  _id: string;
+  _type: "about";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  description: string;
+  photos: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+    _key: string;
+  }>;
+  body: BlockContent;
+};
+
 export type SanityReleaseMetadata = {
   _type: "sanity.releaseMetadata";
   title?: string;
@@ -336,6 +355,7 @@ export type AllSanitySchemaTypes =
   | SanityImageHotspot
   | Author
   | Slug
+  | About
   | SanityReleaseMetadata
   | SystemRelease
   | Code
@@ -423,11 +443,140 @@ export type POST_QUERY_RESULT = {
   >;
 } | null;
 
+// Source: ../site/src/lib/sanity/queries.ts
+// Variable: ABOUT_QUERY
+// Query: *[_id == "about"][0] {	description,	photos[] { _key, alt, asset, crop, hotspot },	body[] {		_type == "block" => { ... },		_type == "code" => { ... },		_type == "image" => { _type, _key, alt, asset, crop, hotspot },		_type == "gallery" => {			_type,			_key,			display,			images[] { _type, _key, alt, asset, crop, hotspot }		}	}}
+export type ABOUT_QUERY_RESULT =
+  | {
+      description: string;
+      photos: Array<{
+        _key: string;
+        alt: string;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      }>;
+      body: Array<
+        | {
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+            listItem?: "bullet" | "number";
+            markDefs?: Array<{
+              href?: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            _key: string;
+            _type: "code";
+            language?: string;
+            filename?: string;
+            code?: string;
+            highlightedLines?: Array<number>;
+          }
+        | {
+            _type: "gallery";
+            _key: string;
+            display: "carousel" | "inline" | "stacked" | null;
+            images: Array<{
+              _type: "image";
+              _key: string;
+              alt: string;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+            }>;
+          }
+        | {
+            _type: "image";
+            _key: string;
+            alt: string;
+            asset: SanityImageAssetReference | null;
+            crop: SanityImageCrop | null;
+            hotspot: SanityImageHotspot | null;
+          }
+      >;
+    }
+  | {
+      description: string;
+      photos: null;
+      body: Array<
+        | {
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+            listItem?: "bullet" | "number";
+            markDefs?: Array<{
+              href?: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            _key: string;
+            _type: "code";
+            language?: string;
+            filename?: string;
+            code?: string;
+            highlightedLines?: Array<number>;
+          }
+        | {
+            _type: "gallery";
+            _key: string;
+            display: "carousel" | "inline" | "stacked" | null;
+            images: Array<{
+              _type: "image";
+              _key: string;
+              alt: string;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+            }>;
+          }
+        | {
+            _type: "image";
+            _key: string;
+            alt: string;
+            asset: SanityImageAssetReference | null;
+            crop: SanityImageCrop | null;
+            hotspot: SanityImageHotspot | null;
+          }
+      >;
+    }
+  | {
+      description: null;
+      photos: null;
+      body: null;
+    }
+  | {
+      description: string | null;
+      photos: null;
+      body: null;
+    }
+  | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[\n\t_type == "post" && defined(slug.current)\n] | order(publishedAt desc) {\n\t_id,\n\ttitle,\n\t"slug": slug.current,\n\tpublishedAt\n}': POSTS_QUERY_RESULT;
     '*[\n\t_type == "post" && slug.current == $slug\n][0] {\n\t_id,\n\ttitle,\n\tdescription,\n\tpublishedAt,\n\tmainImage { alt, asset, crop, hotspot },\n\tbody[] {\n\t\t_type == "block" => { ... },\n\t\t_type == "code" => { ... },\n\t\t_type == "image" => { _type, _key, alt, asset, crop, hotspot },\n\t\t_type == "gallery" => {\n\t\t\t_type,\n\t\t\t_key,\n\t\t\tdisplay,\n\t\t\timages[] { _type, _key, alt, asset, crop, hotspot }\n\t\t}\n\t}\n}': POST_QUERY_RESULT;
+    '*[_id == "about"][0] {\n\tdescription,\n\tphotos[] { _key, alt, asset, crop, hotspot },\n\tbody[] {\n\t\t_type == "block" => { ... },\n\t\t_type == "code" => { ... },\n\t\t_type == "image" => { _type, _key, alt, asset, crop, hotspot },\n\t\t_type == "gallery" => {\n\t\t\t_type,\n\t\t\t_key,\n\t\t\tdisplay,\n\t\t\timages[] { _type, _key, alt, asset, crop, hotspot }\n\t\t}\n\t}\n}': ABOUT_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -31,3 +31,19 @@ export const POST_QUERY = defineQuery(`*[
 		}
 	}
 }`);
+
+export const ABOUT_QUERY = defineQuery(`*[_id == "about"][0] {
+	description,
+	photos[] { _key, alt, asset, crop, hotspot },
+	body[] {
+		_type == "block" => { ... },
+		_type == "code" => { ... },
+		_type == "image" => { _type, _key, alt, asset, crop, hotspot },
+		_type == "gallery" => {
+			_type,
+			_key,
+			display,
+			images[] { _type, _key, alt, asset, crop, hotspot }
+		}
+	}
+}`);
