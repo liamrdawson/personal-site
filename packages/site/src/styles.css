@@ -78,8 +78,6 @@
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
 
-  --leading-subheading: 0.85;
-
   /* All-caps text needs looser letter spacing than mixed case. */
   --tracking-caps: 0.04em;
 
@@ -137,6 +135,36 @@
 }
 
 /* Long-form post text, as the old post renderer styled it. */
+/*
+ * How every text link looks: a fine underline set just below the letters,
+ * breaking around descenders. It fades away on hover with a mouse or
+ * trackpad, and while a finger presses it on a touch screen. Phones fake
+ * hover after a tap, which would leave the underline off; hence the media
+ * query.
+ */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color 250ms ease-out;
+  /* The press feedback replaces the browser's grey tap box. */
+  -webkit-tap-highlight-color: transparent;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: transparent;
+    }
+  }
+
+  &:active {
+    text-decoration-color: transparent;
+    /* A tap is short: show the press at once, fade back after. */
+    transition-duration: 0s;
+  }
+}
+
 @utility prose-content {
   @apply font-content text-body;
 

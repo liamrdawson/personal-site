@@ -35,7 +35,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
               <Link
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
-                className="border-b border-current transition-colors duration-250 ease-out hover:border-transparent"
+                className="link"
               >
                 {post.title ?? "Untitled"}
               </Link>

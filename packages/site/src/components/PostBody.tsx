@@ -51,7 +51,7 @@ const components: PortableTextComponents = {
       return (
         <a
           href={href}
-          className="border-b border-current transition-colors duration-250 ease-out hover:border-transparent"
+          className="link"
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {children}
