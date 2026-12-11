@@ -2,7 +2,6 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
   createRootRoute,
   HeadContent,
-  Link,
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
@@ -28,16 +27,9 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: () => (
-    <>
-      <p className="font-content text-ink-muted">
-        Sorry, that page doesn't exist.
-      </p>
-      <p className="mt-paragraph font-content">
-        <Link to="/" className="link">
-          All posts
-        </Link>
-      </p>
-    </>
+    <p className="font-content text-ink-muted">
+      Sorry, that page doesn't exist.
+    </p>
   ),
 });
 

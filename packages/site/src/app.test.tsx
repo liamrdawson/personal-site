@@ -96,12 +96,40 @@ describe("site", () => {
     ).toHaveAttribute("href", "https://github.com/liamrdawson");
   });
 
-  it("ends a post with a way back to all posts, outside the footer", async () => {
-    await renderApp("/blog/first-post");
+  it("marks where you are in the header's navigation", async () => {
+    await renderApp("/");
+    const nav = await screen.findByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "Posts" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    // A post belongs to Posts, which also leads back to the list.
+    await userEvent
+      .setup()
+      .click(screen.getByRole("link", { name: "First post" }));
     await screen.findByRole("heading", { level: 1, name: "First post" });
-    const back = screen.getByRole("link", { name: "All posts" });
-    expect(back).toHaveAttribute("href", "/");
-    expect(back.closest("footer")).toBeNull();
+    const posts = within(
+      screen.getByRole("navigation", { name: "Main" }),
+    ).getByRole("link", { name: "Posts" });
+    expect(posts).toHaveAttribute("aria-current", "page");
+    expect(posts).toHaveAttribute("href", "/");
+  });
+
+  it("shows the About page, marked in the navigation", async () => {
+    await renderApp("/about");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "About" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Hi, I’m Liam.")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "About" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(
+      within(nav).getByRole("link", { name: "Posts" }),
+    ).not.toHaveAttribute("aria-current");
   });
 
   it("opens a post when its title is clicked", async () => {
