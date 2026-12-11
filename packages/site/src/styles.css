@@ -165,6 +165,27 @@
   }
 }
 
+/*
+ * The site's own navigation, in the header and footer: grey, with no
+ * underline (where it sits says it is clickable; underlines are for links in
+ * the content). It darkens to ink on hover (mouse or trackpad) and while
+ * pressed on a touch screen.
+ */
+@utility link-quiet {
+  transition: color 250ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  &:active {
+    color: var(--color-ink);
+  }
+}
+
 @utility prose-content {
   @apply font-content text-body;
 
